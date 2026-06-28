@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Husain CBG Plant — Compressed Biogas Energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --moss:#1F3D2B;
+    --moss-dark:#142A1D;
+    --flame:#E8932B;
+    --flame-bright:#F4AF4F;
+    --soil:#4A3526;
+    --parchment:#F5F1E6;
+    --parchment-deep:#ECE5D2;
+    --charcoal:#211D17;
+    --line: rgba(33,29,23,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--parchment);
+    color:var(--charcoal);
+    font-family:'Source Serif 4', serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Archivo', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:-0.01em;
+    line-height:0.98;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  :focus-visible{outline:3px solid var(--flame);outline-offset:3px;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(245,241,230,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Archivo',sans-serif;font-weight:900;font-size:18px;letter-spacing:0.02em;}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--flame);box-shadow:0 0 0 4px rgba(232,147,43,0.18);}
+  .navlinks{display:flex;gap:36px;font-family:'Archivo',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;}
+  .navlinks a{opacity:0.7;transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  .navcta{
+    font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;letter-spacing:0.05em;text-transform:uppercase;
+    background:var(--moss);color:var(--parchment);padding:11px 20px;border-radius:2px;
+  }
+  @media (max-width:760px){ .navlinks{display:none;} }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:168px 0 90px;
+    background:var(--moss);
+    color:var(--parchment);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% 15%, rgba(232,147,43,0.35), transparent 60%),
+      radial-gradient(ellipse 700px 400px at 10% 90%, rgba(232,147,43,0.12), transparent 60%);
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr 0.8fr;gap:56px;align-items:end;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--flame-bright);margin-bottom:22px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:28px;height:1px;background:var(--flame-bright);}
+  .hero h1{
+    font-size:clamp(42px,6.4vw,86px);font-weight:900;color:var(--parchment);
+  }
+  .hero h1 em{font-style:normal;color:var(--flame-bright);}
+  .hero p.lede{
+    font-family:'Source Serif 4',serif;font-size:18px;max-width:480px;margin-top:24px;
+    color:rgba(245,241,230,0.78);
+  }
+  .hero-actions{display:flex;gap:16px;margin-top:36px;}
+  .btn-primary{
+    font-family:'Archivo',sans-serif;font-weight:800;font-size:13.5px;letter-spacing:0.05em;text-transform:uppercase;
+    background:var(--flame);color:var(--moss-dark);padding:15px 26px;border-radius:2px;
+    border:none;cursor:pointer;transition:transform .15s, background .2s;
+  }
+  .btn-primary:hover{background:var(--flame-bright);transform:translateY(-1px);}
+  .btn-ghost{
+    font-family:'Archivo',sans-serif;font-weight:800;font-size:13.5px;letter-spacing:0.05em;text-transform:uppercase;
+    border:1px solid rgba(245,241,230,0.35);color:var(--parchment);padding:15px 26px;border-radius:2px;
+    transition:border-color .2s;
+  }
+  .btn-ghost:hover{border-color:var(--flame-bright);}
+
+  /* hero stat card */
+  .stat-card{
+    background:rgba(20,42,29,0.55);
+    border:1px solid rgba(245,241,230,0.16);
+    border-radius:4px;
+    padding:28px;
+    backdrop-filter:blur(4px);
+  }
+  .stat-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(245,241,230,0.12);}
+  .stat-row:last-child{border-bottom:none;}
+  .stat-row .num{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:500;color:var(--flame-bright);}
+  .stat-row .lab{font-family:'Archivo',sans-serif;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(245,241,230,0.6);}
+  @media (max-width:880px){ .hero .wrap{grid-template-columns:1fr;} }
+
+  /* SECTION generic */
+  section{padding:96px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;border-bottom:1px solid var(--line);padding-bottom:28px;}
+  .section-head .tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--soil);opacity:0.7;}
+  .section-head h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;color:var(--moss);margin-top:8px;}
+  @media (max-width:700px){ .section-head{flex-direction:column;align-items:flex-start;} }
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+  .about-grid p{font-size:17px;color:rgba(33,29,23,0.85);margin-bottom:16px;}
+  .owner-card{
+    background:var(--parchment-deep);border:1px solid var(--line);padding:28px;border-radius:3px;
+  }
+  .owner-card .role{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--flame);margin-bottom:6px;}
+  .owner-card h3{font-size:24px;color:var(--moss);margin-bottom:10px;}
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* PROCESS — signature flow diagram */
+  .process-flow{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    margin-top:8px;
+  }
+  .flow-track{
+    position:absolute;top:38px;left:0;right:0;height:3px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px);
+    z-index:0;
+  }
+  .flow-track .pulse{
+    position:absolute;top:-3.5px;left:0;width:18px;height:10px;border-radius:6px;
+    background:linear-gradient(90deg, transparent, var(--flame) 50%, transparent);
+    animation:flowmove 5s linear infinite;
+    filter:blur(0.3px);
+  }
+  @keyframes flowmove{
+    0%{left:0%;}
+    100%{left:98%;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .flow-track .pulse{animation:none;display:none;}
+  }
+  .flow-step{position:relative;z-index:1;padding:0 18px;text-align:left;}
+  .flow-step .node{
+    width:76px;height:76px;border-radius:50%;
+    background:var(--parchment);border:3px solid var(--moss);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:var(--moss);
+    margin-bottom:22px;
+  }
+  .flow-step:nth-child(1) .node, .flow-step:nth-child(2) .node{border-color:var(--moss);}
+  .flow-step:nth-child(3) .node, .flow-step:nth-child(4) .node{border-color:var(--flame);color:var(--flame);}
+  .flow-step h4{font-size:18px;font-weight:800;color:var(--charcoal);margin-bottom:8px;letter-spacing:0;text-transform:none;}
+  .flow-step p{font-size:14.5px;color:rgba(33,29,23,0.7);max-width:230px;}
+  @media (max-width:880px){
+    .process-flow{grid-template-columns:1fr;gap:36px;}
+    .flow-track{display:none;}
+    .flow-step{padding:0;}
+  }
+
+  /* PRODUCTS */
+  .products-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .product-card{
+    background:var(--moss);color:var(--parchment);padding:36px;border-radius:3px;position:relative;overflow:hidden;
+  }
+  .product-card.alt{background:var(--parchment-deep);color:var(--charcoal);border:1px solid var(--line);}
+  .product-card .pname{font-family:'Archivo',sans-serif;font-size:22px;font-weight:800;margin-bottom:10px;}
+  .product-card.alt .pname{color:var(--moss);}
+  .product-card p{font-size:15px;opacity:0.85;}
+  .product-card .ptag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--flame-bright);margin-bottom:14px;display:block;}
+  .product-card.alt .ptag{color:var(--flame);}
+  @media (max-width:760px){ .products-grid{grid-template-columns:1fr;} }
+
+  /* CONTACT */
+  .contact-section{background:var(--moss-dark);color:var(--parchment);}
+  .contact-section .section-head{border-color:rgba(245,241,230,0.15);}
+  .contact-section .section-head h2{color:var(--parchment);}
+  .contact-section .section-head .tag{color:rgba(245,241,230,0.55);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .contact-item{padding:20px 0;border-bottom:1px solid rgba(245,241,230,0.12);}
+  .contact-item .lab{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--flame-bright);margin-bottom:6px;}
+  .contact-item .val{font-size:18px;}
+  .contact-form{display:flex;flex-direction:column;gap:14px;}
+  .contact-form input, .contact-form textarea{
+    background:rgba(245,241,230,0.06);border:1px solid rgba(245,241,230,0.22);color:var(--parchment);
+    padding:14px 16px;border-radius:2px;font-family:'Source Serif 4',serif;font-size:15px;
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder{color:rgba(245,241,230,0.4);}
+  .contact-form button{align-self:flex-start;margin-top:6px;}
+  @media (max-width:800px){ .contact-grid{grid-template-columns:1fr;} }
+
+  footer{padding:32px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(33,29,23,0.55);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>HUSAIN&nbsp;CBG</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="navcta">Get In Touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Compressed Biogas · Established Plant</div>
+      <h1>Waste In.<br>Clean Fuel <em>Out.</em></h1>
+      <p class="lede">Husain CBG Plant converts agricultural and organic waste into compressed biogas and organic manure — built and run under the ownership of Saddam Husain.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Request a Plant Visit</button>
+        <a href="#process" class="btn-ghost">See the Process</a>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-row"><span class="lab">Owner</span><span class="num" style="font-size:18px;">Saddam Husain</span></div>
+      <div class="stat-row"><span class="lab">Feedstock</span><span class="num" style="font-size:18px;">Organic Waste</span></div>
+      <div class="stat-row"><span class="lab">Output</span><span class="num" style="font-size:18px;">CBG + FOM</span></div>
+      <div class="stat-row"><span class="lab">Status</span><span class="num" style="font-size:18px;">Operational</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="tag">01 — Who We Are</div><h2>About the Plant</h2></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>Husain CBG Plant takes organic waste — agricultural residue, cattle dung, and other biomass — and runs it through anaerobic digestion to produce compressed biogas, a clean-burning fuel that can replace diesel and CNG in vehicles and industry.</p>
+        <p>Alongside fuel, the plant produces Fermented Organic Manure (FOM) as a byproduct, returning nutrients to the soil instead of sending waste to landfill. The goal is simple: turn a local waste problem into a steady, sellable source of clean energy.</p>
+      </div>
+      <div class="owner-card">
+        <div class="role">Founder &amp; Owner</div>
+        <h3>Saddam Husain</h3>
+        <p style="font-size:15px;color:rgba(33,29,23,0.75);">Saddam Husain founded and operates the plant, overseeing feedstock sourcing, plant operations, and fuel distribution from the ground up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="background:var(--parchment-deep);">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="tag">02 — How It Works</div><h2>From Waste to CBG</h2></div>
+    </div>
+    <div class="process-flow">
+      <div class="flow-track"><div class="pulse"></div></div>
+      <div class="flow-step">
+        <div class="node">01</div>
+        <h4>Collection</h4>
+        <p>Organic and agricultural waste is sourced and brought to the plant.</p>
+      </div>
+      <div class="flow-step">
+        <div class="node">02</div>
+        <h4>Digestion</h4>
+        <p>Waste breaks down in an anaerobic digester, releasing raw biogas.</p>
+      </div>
+      <div class="flow-step">
+        <div class="node">03</div>
+        <h4>Purification</h4>
+        <p>Raw gas is scrubbed of CO₂ and moisture to raise methane content.</p>
+      </div>
+      <div class="flow-step">
+        <div class="node">04</div>
+        <h4>Compression</h4>
+        <p>Purified gas is compressed into CBG, ready for fuel distribution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="tag">03 — What We Produce</div><h2>Products</h2></div>
+    </div>
+    <div class="products-grid">
+      <div class="product-card">
+        <span class="ptag">Primary Output</span>
+        <div class="pname">Compressed Biogas (CBG)</div>
+        <p>A clean alternative fuel for vehicles, cooking, and industrial use — produced on-site from organic waste.</p>
+      </div>
+      <div class="product-card alt">
+        <span class="ptag">Byproduct</span>
+        <div class="pname">Fermented Organic Manure</div>
+        <p>A nutrient-rich soil additive recovered from the digestion process, sold to local farms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><div class="tag">04 — Reach Us</div><h2>Get In Touch</h2></div>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item"><div class="lab">Owner</div><div class="val">Saddam Husain</div></div>
+        <div class="contact-item"><div class="lab">Business</div><div class="val">Husain CBG Plant</div></div>
+        <div class="contact-item"><div class="lab">Email</div><div class="val">contact@husaincbg.com</div></div>
+        <div class="contact-item"><div class="lab">Phone</div><div class="val">+91 00000 00000</div></div>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent ✓';">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Your email" required>
+        <textarea rows="4" placeholder="Your message" required></textarea>
+        <button class="btn-primary" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 HUSAIN CBG PLANT — OWNED BY SADDAM HUSAIN</footer>
+
+</body>
+</html>
